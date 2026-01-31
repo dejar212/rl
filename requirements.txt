@@ -1,0 +1,20 @@
+# Mobile Robot Path Planning and Control System
+# Python 3.10+ required
+
+# Core numerical libraries
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Optimization (for MPC)
+cvxpy>=1.4.0
+osqp>=0.6.3
+
+# Visualization
+pygame>=2.5.0
+matplotlib>=3.7.0
+
+# Typing and utilities
+typing_extensions>=4.5.0
+
+# Development
+pytest>=7.4.0

@@ -1,0 +1,71 @@
+# Default configuration for robot simulation
+# Can be loaded to override default parameters
+
+robot:
+  radius: 0.3
+  v_min: 0.0
+  v_max: 1.5
+  omega_max: 1.5707963  # π/2
+  a_max: 2.0
+  alpha_max: 3.1415926  # π
+  safety_margin: 0.1
+
+simulation:
+  dt: 0.05  # Time step [s]
+  max_time: 120.0  # Maximum simulation time [s]
+  goal_tolerance: 0.5  # Distance to consider goal reached [m]
+
+planners:
+  astar:
+    diagonal_movement: true
+    max_iterations: 100000
+  
+  hybrid_astar:
+    xy_resolution: 0.5
+    theta_resolution: 0.2617994  # π/12
+    max_iterations: 50000
+  
+  rrt:
+    step_size: 0.5
+    goal_sample_rate: 0.1
+    max_iterations: 5000
+  
+  rrt_star:
+    step_size: 0.5
+    goal_sample_rate: 0.1
+    search_radius: null  # Auto-compute
+    max_iterations: 5000
+
+controllers:
+  mpc:
+    horizon: 15
+    dt: 0.1
+    Q: [10.0, 10.0, 1.0]  # State error weights
+    R: [0.1, 0.1]  # Control effort weights
+    Rd: [0.5, 0.5]  # Control rate weights
+    obstacle_weight: 100.0
+    min_obstacle_dist: 0.5
+  
+  apf:
+    k_attractive: 1.5
+    k_repulsive: 150.0
+    influence_radius: 2.0
+    max_attractive_force: 5.0
+    max_repulsive_force: 10.0
+    linear_gain: 1.0
+    angular_gain: 3.0
+  
+  pure_pursuit:
+    lookahead_distance: 1.0
+    base_velocity: 0.8
+
+visualization:
+  width: 1400
+  height: 900
+  fps: 60
+  show_grid: true
+  show_lidar: true
+  show_trajectory: true
+  show_predicted: true
+  show_algorithm_debug: true
+  show_potential_field: false
